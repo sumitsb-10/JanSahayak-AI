@@ -194,7 +194,7 @@ Government Scheme Eligibility Navigator/
 ├── evaluation/             # labelled dataset, harness, provider check, results
 ├── frontend-react/         # the only frontend (React + Vite)
 ├── ingestion/              # corpus ingestion into ChromaDB
-├── submission/             # pitch deck, demo script, disclosure, screenshots, diagrams
+├── submission/             # AI disclosure, screenshots, architecture diagram, asset scripts
 ├── tests/                  # pytest suite
 ├── config.py               # environment-driven configuration
 ├── run_backend.py          # backend entry point
@@ -477,15 +477,13 @@ The demo has no authentication or per-user isolation. `data/cases.db` is not enc
 
 ---
 
-## 12. Submission package
+## 12. Project documentation and assets
 
-| Deliverable | File |
+| Asset | File |
 |---|---|
-| Six-slide pitch deck outline | [`submission/PITCH_DECK.md`](submission/PITCH_DECK.md) |
-| Two-minute demonstration script | [`submission/DEMO_SCRIPT.md`](submission/DEMO_SCRIPT.md) |
-| Homingo submission-form description | [`submission/PROJECT_DESCRIPTION.md`](submission/PROJECT_DESCRIPTION.md) |
 | AI tools, APIs and libraries disclosure | [`submission/AI_DISCLOSURE.md`](submission/AI_DISCLOSURE.md) |
 | Architecture diagram | [`submission/diagrams/architecture.png`](submission/diagrams/architecture.png) |
+| Editable architecture source | [`submission/diagrams/architecture.svg`](submission/diagrams/architecture.svg) |
 | Screenshot gallery | [`submission/screenshots/`](submission/screenshots/) |
 | QA report | [`QA_REPORT.md`](QA_REPORT.md) |
 
