@@ -14,16 +14,34 @@ _vectorstore: Chroma | None = None
 def _get_embeddings():
     """
     Return an embedding model.
-    - Gemini provider → GeminiRESTEmbeddings (direct REST, avoids gRPC conflicts)
-    - Groq provider  → local Sentence Transformers (free, no API key needed)
+
+    EMBEDDING_PROVIDER is independent of LLM_PROVIDER so you can chat through
+    Groq while still querying a Chroma index built with Gemini embeddings.
+    - "gemini" → GeminiRESTEmbeddings (direct REST, avoids gRPC conflicts)
+    - "local"  → local Sentence Transformers (free, no API key needed)
     """
-    provider = config.LLM_PROVIDER.lower()
+    provider = (
+        getattr(config, "EMBEDDING_PROVIDER", None) or config.LLM_PROVIDER
+    ).strip().lower()
+
     if provider == "gemini":
         from agents.gemini_embeddings import GeminiRESTEmbeddings
         return GeminiRESTEmbeddings(api_key=config.GOOGLE_API_KEY)
-    # Groq has no embedding API — use a lightweight local model
-    from langchain_community.embeddings import SentenceTransformerEmbeddings
-    return SentenceTransformerEmbeddings(model_name="all-MiniLM-L6-v2")
+
+    if provider in {"local", "groq", "sentence-transformers", "sentence_transformers"}:
+        try:
+            from langchain_community.embeddings import SentenceTransformerEmbeddings
+        except ImportError as exc:  # pragma: no cover - depends on environment
+            raise RuntimeError(
+                "EMBEDDING_PROVIDER is local but sentence-transformers is not "
+                "installed. Run `pip install sentence-transformers`, or set "
+                "EMBEDDING_PROVIDER=gemini if you have a Gemini key."
+            ) from exc
+        return SentenceTransformerEmbeddings(model_name="all-MiniLM-L6-v2")
+
+    raise ValueError(
+        f"Unsupported EMBEDDING_PROVIDER '{provider}'. Choose 'gemini' or 'local'."
+    )
 
 
 def get_vectorstore() -> Chroma:

@@ -750,4 +750,167 @@ Helpline: 181 (Women Helpline)
 """,
         "tags": ["girl child", "women", "education", "child welfare", "BPL", "gender", "birth", "school"],
     },
+    {
+"id": "pm_vishwakarma",
+"title": "PM Vishwakarma",
+"ministry": "Ministry of Micro, Small and Medium Enterprises",
+"content": """
+PM Vishwakarma – Scheme Guidance
+
+Overview:
+PM Vishwakarma supports traditional artisans and craftspeople working with their hands
+and tools in the unorganised sector. Support includes skill assessment and training,
+toolkit assistance, access to credit, digital transaction incentives, and market linkage.
+
+Eligibility Criteria:
+- Applicant must be at least 18 years old on the date of registration.
+- Applicant must be self-employed and engaged in one of the scheme's notified traditional
+  trades using hands and tools.
+- Applicant must work in the unorganised sector.
+- Only one member of a family may register. A family is defined as the husband, wife,
+  and unmarried children.
+- Government employees and their family members are not eligible.
+- Registration and benefits are subject to verification and scheme rules in force.
+
+Examples of covered trades include carpenter, blacksmith, goldsmith, potter, sculptor,
+mason, cobbler, tailor, barber, washerman, garland maker, and traditional fishing-net maker.
+The notified trade list should be checked on the official portal before applying.
+
+Required Documents / Information:
+1. Aadhaar and a mobile number for identity verification and OTP.
+2. Bank account details.
+3. Details of the traditional trade and place of work.
+4. Caste or other supporting certificate only if requested by the registering authority.
+
+Application Steps:
+Step 1: Visit the official PM Vishwakarma portal or ask a Common Service Centre (CSC) for help.
+Step 2: Complete registration and identity verification with Aadhaar and mobile OTP.
+Step 3: Provide details of the trade, work location, and bank account.
+Step 4: Complete verification by the Gram Panchayat or Urban Local Body and the next-level authority.
+Step 5: If approved, complete skill assessment and training as directed.
+Step 6: Check eligibility for toolkit support, credit, and other benefits through the portal or CSC.
+
+Helpline: Check the official PM Vishwakarma portal for the current contact number.
+""",
+"tags": ["artisan", "craftsperson", "traditional trade", "self-employed", "toolkit", "skill training", "credit"],
+    },
+    {
+"id": "pm_svanidhi",
+"title": "PM Street Vendor's AtmaNirbhar Nidhi (PM SVANidhi)",
+"ministry": "Ministry of Housing and Urban Affairs",
+"content": """
+PM SVANidhi – Scheme Guidance
+
+Overview:
+PM SVANidhi is a working-capital support scheme for eligible street vendors. It is designed
+to help vendors resume or grow their vending activity through collateral-free working-capital
+loans and incentives linked to timely repayment and digital transactions. Loan availability
+and terms depend on current scheme rules and lender assessment.
+
+Eligibility Criteria:
+- Applicant must be a street vendor operating in an urban area.
+- A Certificate of Vending, vending identity card, or other recognition by the Urban Local Body
+  (ULB) may be used to establish vending status.
+- Vendors identified in the relevant ULB survey and eligible vendors who started vending
+  after the survey may be covered under applicable rules.
+- Applicants not appearing in the survey may need a Letter of Recommendation from the ULB.
+- Final eligibility is determined by the ULB and participating lender under current guidelines.
+
+Required Documents / Information:
+1. Aadhaar and mobile number for identity verification.
+2. Certificate of Vending or vending identity card, if available.
+3. ULB Letter of Recommendation, if required.
+4. Bank account details and any other KYC documents requested by the lender.
+
+Application Steps:
+Step 1: Check current eligibility and application availability with the ULB or a participating lender.
+Step 2: If not already identified as a vendor, ask the ULB about a Certificate of Vending or Letter of Recommendation.
+Step 3: Apply through the official PM SVANidhi portal, a participating lender, or an authorised facilitation centre.
+Step 4: Submit identity, vending, and bank details requested during the application.
+Step 5: Track the application with the lender and repay any sanctioned loan on time.
+Step 6: Check current rules for subsequent loan tranches and digital transaction incentives.
+
+Helpline: Contact the Urban Local Body or participating lender for the current scheme helpline.
+""",
+"tags": ["street vendor", "urban livelihood", "small business", "working capital", "microcredit", "digital payments"],
+    },
+    {
+"id": "pm_surya_ghar",
+"title": "PM Surya Ghar: Muft Bijli Yojana",
+"ministry": "Ministry of New and Renewable Energy",
+"content": """
+PM Surya Ghar: Muft Bijli Yojana – Scheme Guidance
+
+Overview:
+PM Surya Ghar supports residential households installing rooftop solar systems connected
+to the electricity grid. Eligible households may receive central financial assistance
+according to the current scheme rules and approved system capacity.
+
+Eligibility Criteria:
+- Applicant must be a residential electricity consumer with a valid grid-connected connection.
+- Rooftop solar equipment must be installed through the process and vendors permitted by the scheme.
+- Financial assistance is subject to technical feasibility, installation inspection, and current rules.
+- Households should check the portal before installation; systems installed outside the approved
+  process may not qualify for assistance.
+- The scheme is for residential connections; non-residential consumers should check other programmes.
+
+Required Documents / Information:
+1. Recent electricity bill and consumer/account number.
+2. Mobile number and identity details requested by the national portal.
+3. Bank account details for any approved subsidy payment.
+4. Installation and inspection details submitted by the registered vendor.
+
+Application Steps:
+Step 1: Register on the official National Portal for Rooftop Solar using the electricity consumer details.
+Step 2: Submit a rooftop solar application and wait for the distribution company to confirm feasibility.
+Step 3: Select a registered vendor through the portal and install the approved system.
+Step 4: Apply for inspection and meter-related procedures after installation.
+Step 5: Once the system is inspected and commissioned, submit bank details for any eligible assistance.
+Step 6: Check the portal and electricity distribution company for status and applicable rules.
+
+Helpline: Contact the National Portal for Rooftop Solar or your electricity distribution company.
+""",
+"tags": ["rooftop solar", "renewable energy", "electricity", "residential household", "solar subsidy"],
+    },
+    {
+"id": "pm_matru_vandana",
+"title": "Pradhan Mantri Matru Vandana Yojana (PMMVY)",
+"ministry": "Ministry of Women and Child Development",
+"content": """
+Pradhan Mantri Matru Vandana Yojana – Scheme Guidance
+
+Overview:
+PMMVY is a maternity benefit programme that provides conditional financial support to
+eligible pregnant and lactating women. Benefits are linked to registration and completion
+of specified health and child-related conditions. Amounts, eligibility details, and procedures
+must be confirmed with the local Anganwadi Centre or the official portal.
+
+Eligibility Criteria:
+- Applicant must be a pregnant woman or lactating mother, subject to the scheme's current rules.
+- Benefits generally apply for the first living child; provisions for a second child may apply
+  when the child is a girl, under applicable guidelines.
+- Women in specified exclusions, including certain regular government employment or equivalent
+  maternity benefits, may not qualify.
+- Registration, pregnancy and birth records, and completion of required health conditions are verified.
+- State or local implementation rules may affect the application process.
+
+Required Documents / Information:
+1. Applicant's Aadhaar and mobile number, as required by the current registration process.
+2. MCP (Mother and Child Protection) card or pregnancy registration details.
+3. Bank or post office account details in the applicant's name.
+4. Child's birth certificate and immunisation details for applicable instalments.
+5. Any additional declaration or document requested by the Anganwadi Centre.
+
+Application Steps:
+Step 1: Register pregnancy and seek guidance from the nearest Anganwadi Centre or health facility.
+Step 2: Ask the Anganwadi worker which PMMVY forms and documents are required under current rules.
+Step 3: Submit the application and bank details through the authorised local process or official portal.
+Step 4: Complete recommended antenatal care and other conditions applicable to the benefit.
+Step 5: After birth, provide birth and immunisation records for any later instalment that applies.
+Step 6: Follow up with the Anganwadi Centre or local Women and Child Development office.
+
+Helpline: Contact the nearest Anganwadi Centre for current local support and helpline details.
+""",
+"tags": ["maternity benefit", "pregnancy", "mother", "lactating", "women", "child health", "Anganwadi"],
+    },
 ]

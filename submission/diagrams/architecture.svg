@@ -1,0 +1,148 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1080" viewBox="0 0 1600 1080">
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#475569"/></marker></defs>
+<rect width="1600" height="1080" fill="#f8fafc"/>
+<text x="40" y="52" font-family="Segoe UI, Arial, sans-serif" font-size="27" font-weight="700" fill="#0f2744" text-anchor="start">JanSahayak AI — implemented system architecture</text>
+<text x="40" y="80" font-family="Segoe UI, Arial, sans-serif" font-size="14.5" font-weight="400" fill="#475569" text-anchor="start">Automation track · Problem B2: AI for the Government Office · citizen-facing welfare-scheme intelligence</text>
+<text x="28" y="128" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#0d9488" text-anchor="start">CLIENTS</text>
+<text x="28" y="272" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#0d9488" text-anchor="start">API</text>
+<text x="28" y="432" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#0d9488" text-anchor="start">PIPELINE</text>
+<text x="28" y="606" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#0d9488" text-anchor="start">DECISION</text>
+<text x="28" y="780" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#0d9488" text-anchor="start">DATA</text>
+<text x="28" y="950" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#0d9488" text-anchor="start">TESTS</text>
+<rect x="150" y="110" width="170" height="84" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+<rect x="150" y="110" width="6" height="84" rx="3" fill="#0f2744"/>
+<text x="166" y="142.0" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="600" fill="#0f2744" text-anchor="start">Citizen</text>
+<text x="166" y="168.0" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#475569" text-anchor="start">browser / mobile web</text>
+<rect x="350" y="110" width="470" height="84" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+<rect x="350" y="110" width="6" height="84" rx="3" fill="#0d9488"/>
+<text x="366" y="142.0" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="600" fill="#0f2744" text-anchor="start">React SPA (8 workflow pages)</text>
+<text x="366" y="168.0" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#475569" text-anchor="start">Profile · Discovery · Results · Evidence · Documents · Guides · Cases · Dashboard</text>
+<rect x="850" y="110" width="270" height="84" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+<text x="866" y="142.0" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="600" fill="#0f2744" text-anchor="start">Admin tooling</text>
+<text x="866" y="168.0" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#475569" text-anchor="start">ingestion / evaluation / provider checks</text>
+<rect x="1150" y="110" width="250" height="84" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+<text x="1166" y="142.0" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="600" fill="#0f2744" text-anchor="start">REST clients</text>
+<text x="1166" y="168.0" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#475569" text-anchor="start">curl / OpenAPI at /docs</text>
+<line x1="320" y1="152" x2="350" y2="152" stroke="#475569" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="150" y="240" width="1250" height="96" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+<rect x="150" y="240" width="6" height="96" rx="3" fill="#0d9488"/>
+<text x="166" y="278.0" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="600" fill="#0f2744" text-anchor="start">FastAPI backend  (backend/main.py)</text>
+<text x="166" y="304.0" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#475569" text-anchor="start">POST /query · GET /schemes · GET /schemes/{id} · GET/POST/DELETE /cases · POST /documents/upload · POST /ingest · GET /health</text>
+<text x="166" y="320.0" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#475569" text-anchor="start">CORS allow-list · per-IP rate limiting (429 + Retry-After) · admin-key gate · upload type/size/path checks · bounded 120 s pipeline timeout</text>
+<line x1="585" y1="194" x2="585" y2="240" stroke="#475569" stroke-width="1.6" marker-end="url(#arrow)"/>
+<text x="655" y="222" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#475569" text-anchor="middle">HTTPS / JSON</text>
+<rect x="120" y="400" width="1310" height="150" rx="14" fill="#eef6f6" stroke="#b7ddda" stroke-width="1.5"/>
+<text x="138" y="424" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="700" fill="#0f2744" text-anchor="start">LangGraph 7-stage pipeline  (agents/pipeline.py)</text>
+<text x="138" y="442" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#475569" text-anchor="start">Each stage is a typed node; state is passed through a directed acyclic graph.</text>
+<rect x="138" y="460" width="170" height="74" rx="9" fill="#ffffff" stroke="#99c9c5" stroke-width="1.5"/>
+<circle cx="158" cy="480" r="11" fill="#0d9488"/>
+<text x="158" y="484" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#ffffff" text-anchor="middle">1</text>
+<text x="176" y="486" font-family="Segoe UI, Arial, sans-serif" font-size="13.5" font-weight="600" fill="#0f2744" text-anchor="start">validate</text>
+<text x="176" y="503" font-family="Segoe UI, Arial, sans-serif" font-size="13.5" font-weight="600" fill="#0f2744" text-anchor="start">profile</text>
+<line x1="308" y1="497.0" x2="320" y2="497.0" stroke="#475569" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="322" y="460" width="170" height="74" rx="9" fill="#ffffff" stroke="#99c9c5" stroke-width="1.5"/>
+<circle cx="342" cy="480" r="11" fill="#0d9488"/>
+<text x="342" y="484" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#ffffff" text-anchor="middle">2</text>
+<text x="360" y="486" font-family="Segoe UI, Arial, sans-serif" font-size="13.5" font-weight="600" fill="#0f2744" text-anchor="start">retrieve</text>
+<text x="360" y="503" font-family="Segoe UI, Arial, sans-serif" font-size="13.5" font-weight="600" fill="#0f2744" text-anchor="start">schemes</text>
+<line x1="492" y1="497.0" x2="504" y2="497.0" stroke="#475569" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="506" y="460" width="170" height="74" rx="9" fill="#ffffff" stroke="#99c9c5" stroke-width="1.5"/>
+<circle cx="526" cy="480" r="11" fill="#0d9488"/>
+<text x="526" y="484" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#ffffff" text-anchor="middle">3</text>
+<text x="544" y="486" font-family="Segoe UI, Arial, sans-serif" font-size="13.5" font-weight="600" fill="#0f2744" text-anchor="start">evaluate</text>
+<text x="544" y="503" font-family="Segoe UI, Arial, sans-serif" font-size="13.5" font-weight="600" fill="#0f2744" text-anchor="start">rules</text>
+<line x1="676" y1="497.0" x2="688" y2="497.0" stroke="#475569" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="690" y="460" width="170" height="74" rx="9" fill="#ffffff" stroke="#99c9c5" stroke-width="1.5"/>
+<circle cx="710" cy="480" r="11" fill="#0d9488"/>
+<text x="710" y="484" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#ffffff" text-anchor="middle">4</text>
+<text x="728" y="486" font-family="Segoe UI, Arial, sans-serif" font-size="13.5" font-weight="600" fill="#0f2744" text-anchor="start">verify</text>
+<text x="728" y="503" font-family="Segoe UI, Arial, sans-serif" font-size="13.5" font-weight="600" fill="#0f2744" text-anchor="start">evidence</text>
+<line x1="860" y1="497.0" x2="872" y2="497.0" stroke="#475569" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="874" y="460" width="170" height="74" rx="9" fill="#ffffff" stroke="#99c9c5" stroke-width="1.5"/>
+<circle cx="894" cy="480" r="11" fill="#0d9488"/>
+<text x="894" y="484" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#ffffff" text-anchor="middle">5</text>
+<text x="912" y="486" font-family="Segoe UI, Arial, sans-serif" font-size="13.5" font-weight="600" fill="#0f2744" text-anchor="start">prepare</text>
+<text x="912" y="503" font-family="Segoe UI, Arial, sans-serif" font-size="13.5" font-weight="600" fill="#0f2744" text-anchor="start">applications</text>
+<line x1="1044" y1="497.0" x2="1056" y2="497.0" stroke="#475569" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="1058" y="460" width="170" height="74" rx="9" fill="#ffffff" stroke="#99c9c5" stroke-width="1.5"/>
+<circle cx="1078" cy="480" r="11" fill="#0d9488"/>
+<text x="1078" y="484" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#ffffff" text-anchor="middle">6</text>
+<text x="1096" y="486" font-family="Segoe UI, Arial, sans-serif" font-size="13.5" font-weight="600" fill="#0f2744" text-anchor="start">route human</text>
+<text x="1096" y="503" font-family="Segoe UI, Arial, sans-serif" font-size="13.5" font-weight="600" fill="#0f2744" text-anchor="start">review</text>
+<line x1="1228" y1="497.0" x2="1240" y2="497.0" stroke="#475569" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="1242" y="460" width="170" height="74" rx="9" fill="#ffffff" stroke="#99c9c5" stroke-width="1.5"/>
+<circle cx="1262" cy="480" r="11" fill="#0d9488"/>
+<text x="1262" y="484" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#ffffff" text-anchor="middle">7</text>
+<text x="1280" y="486" font-family="Segoe UI, Arial, sans-serif" font-size="13.5" font-weight="600" fill="#0f2744" text-anchor="start">generate</text>
+<text x="1280" y="503" font-family="Segoe UI, Arial, sans-serif" font-size="13.5" font-weight="600" fill="#0f2744" text-anchor="start">report</text>
+<line x1="710" y1="336" x2="710" y2="400" stroke="#475569" stroke-width="1.6" marker-end="url(#arrow)"/>
+<text x="830" y="372" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#475569" text-anchor="middle">run_pipeline(description, profile)</text>
+<rect x="120" y="580" width="385" height="96" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+<rect x="120" y="580" width="6" height="96" rx="3" fill="#b45309"/>
+<text x="136" y="618.0" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="600" fill="#0f2744" text-anchor="start">Deterministic eligibility engine</text>
+<text x="136" y="644.0" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#475569" text-anchor="start">Python rules; the LLM never makes the decision.</text>
+<text x="136" y="660.0" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#475569" text-anchor="start">4 statuses incl. needs-info and human-review.</text>
+<rect x="525" y="580" width="385" height="96" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+<rect x="525" y="580" width="6" height="96" rx="3" fill="#0d9488"/>
+<text x="541" y="618.0" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="600" fill="#0f2744" text-anchor="start">Rule extractor + evidence verifier</text>
+<text x="541" y="644.0" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#475569" text-anchor="start">Every rule carries document, page, section and a</text>
+<text x="541" y="660.0" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#475569" text-anchor="start">verbatim quotation; references are re-checked.</text>
+<rect x="930" y="580" width="385" height="96" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+<rect x="930" y="580" width="6" height="96" rx="3" fill="#0d9488"/>
+<text x="946" y="618.0" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="600" fill="#0f2744" text-anchor="start">Scheme catalog + guide builder</text>
+<text x="946" y="644.0" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#475569" text-anchor="start">Grounded documents, steps, official URLs,</text>
+<text x="946" y="660.0" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#475569" text-anchor="start">helplines; unverified LLM URLs are discarded.</text>
+<line x1="240" y1="550" x2="240" y2="580" stroke="#475569" stroke-width="1.6" marker-end="url(#arrow)"/>
+<line x1="700" y1="550" x2="700" y2="580" stroke="#475569" stroke-width="1.6" marker-end="url(#arrow)"/>
+<line x1="1120" y1="550" x2="1120" y2="580" stroke="#475569" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="120" y="740" width="310" height="96" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+<rect x="120" y="740" width="6" height="96" rx="3" fill="#0d9488"/>
+<text x="136" y="778.0" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="600" fill="#0f2744" text-anchor="start">ChromaDB vector index</text>
+<text x="136" y="804.0" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#475569" text-anchor="start">66 indexed chunks · 19 schemes</text>
+<text x="136" y="820.0" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#475569" text-anchor="start">Top-k retrieval (k = 5)</text>
+<rect x="450" y="740" width="300" height="96" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+<rect x="450" y="740" width="6" height="96" rx="3" fill="#0d9488"/>
+<text x="466" y="778.0" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="600" fill="#0f2744" text-anchor="start">Scheme corpus</text>
+<text x="466" y="804.0" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#475569" text-anchor="start">data/sample_schemes.py + data/scheme_docs/</text>
+<text x="466" y="820.0" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#475569" text-anchor="start">PDF / DOCX ingestion, chunked</text>
+<rect x="770" y="740" width="250" height="96" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+<rect x="770" y="740" width="6" height="96" rx="3" fill="#0d9488"/>
+<text x="786" y="778.0" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="600" fill="#0f2744" text-anchor="start">SQLite case store</text>
+<text x="786" y="804.0" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#475569" text-anchor="start">data/cases.db — saved assessments</text>
+<text x="786" y="820.0" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#475569" text-anchor="start">optional, user-initiated</text>
+<rect x="1040" y="740" width="360" height="96" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+<rect x="1040" y="740" width="6" height="96" rx="3" fill="#0f2744"/>
+<text x="1056" y="778.0" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="600" fill="#0f2744" text-anchor="start">LLM &amp; embedding providers</text>
+<text x="1056" y="804.0" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#475569" text-anchor="start">Groq openai/gpt-oss-20b (primary, ~2 s)</text>
+<text x="1056" y="820.0" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#475569" text-anchor="start">Gemini 3.5 Flash (automatic fallback)</text>
+<text x="1056" y="836.0" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#475569" text-anchor="start">Gemini embeddings (3072-dim)</text>
+<line x1="275" y1="676" x2="275" y2="740" stroke="#475569" stroke-width="1.6" marker-end="url(#arrow)"/>
+<text x="350" y="710" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#475569" text-anchor="middle">index / retrieve</text>
+<line x1="600" y1="676" x2="600" y2="740" stroke="#475569" stroke-width="1.6" marker-end="url(#arrow)"/>
+<text x="655" y="710" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#475569" text-anchor="middle">catalog data</text>
+<line x1="900" y1="676" x2="900" y2="740" stroke="#475569" stroke-width="1.6" marker-end="url(#arrow)"/>
+<text x="950" y="710" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#475569" text-anchor="middle">save case</text>
+<line x1="1220" y1="676" x2="1220" y2="740" stroke="#475569" stroke-width="1.6" stroke-dasharray="6 5" marker-end="url(#arrow)"/>
+<text x="1280" y="710" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#475569" text-anchor="middle">LLM calls</text>
+<line x1="1390" y1="740" x2="1390" y2="496" stroke="#475569" stroke-width="1.6" stroke-dasharray="6 5" marker-end="url(#arrow)"/>
+<text x="1404" y="700" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="400" fill="#475569" text-anchor="start">retrieval expansion ·</text>
+<text x="1404" y="715" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="400" fill="#475569" text-anchor="start">rule extraction ·</text>
+<text x="1404" y="730" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="400" fill="#475569" text-anchor="start">guides · explainer</text>
+<rect x="120" y="900" width="620" height="86" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+<rect x="120" y="900" width="6" height="86" rx="3" fill="#0d9488"/>
+<text x="136" y="933.0" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="600" fill="#0f2744" text-anchor="start">Automated test suite</text>
+<text x="136" y="959.0" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#475569" text-anchor="start">Python 3.13 · pytest · 165 passed, 25 skipped (intentional parametrization skips)</text>
+<text x="136" y="975.0" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#475569" text-anchor="start">Covers rules, evidence, security, rate limits, provider fallback</text>
+<rect x="770" y="900" width="320" height="86" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+<rect x="770" y="900" width="6" height="86" rx="3" fill="#0d9488"/>
+<text x="786" y="933.0" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="600" fill="#0f2744" text-anchor="start">Evaluation harness</text>
+<text x="786" y="959.0" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#475569" text-anchor="start">29 labelled scenarios · 29/29 expected statuses</text>
+<text x="786" y="975.0" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#475569" text-anchor="start">94/94 rules carry complete, verbatim provenance</text>
+<rect x="1120" y="900" width="280" height="86" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+<rect x="1120" y="900" width="6" height="86" rx="3" fill="#0f2744"/>
+<text x="1136" y="933.0" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="600" fill="#0f2744" text-anchor="start">UI evidence</text>
+<text x="1136" y="959.0" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#475569" text-anchor="start">Playwright screenshots of the running app</text>
+<text x="1136" y="975.0" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#475569" text-anchor="start">(11 real states captured)</text>
+<text x="40" y="1035" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#475569" text-anchor="start">All values shown are measured in this repository on 2026-12-07. The corpus is a 19-scheme demo corpus, not a national dataset.</text>
+<text x="40" y="1058" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#475569" text-anchor="start">JanSahayak AI is an independent civic-tech prototype. It is not affiliated with, endorsed by, or approved by any government body.</text>
+</svg>

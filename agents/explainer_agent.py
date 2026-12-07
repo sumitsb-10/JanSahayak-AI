@@ -9,7 +9,7 @@ from dataclasses import dataclass, field
 from langchain.prompts import ChatPromptTemplate
 from langchain_core.output_parsers import StrOutputParser
 
-from agents.llm_factory import get_llm
+from agents.llm_factory import get_llm, invoke_with_backoff
 from agents.application_agent import ApplicationGuide
 
 
@@ -101,7 +101,7 @@ def run_explainer_agent(
     if not application_guides:
         # No eligible schemes found
         chain = NO_SCHEMES_PROMPT | llm | StrOutputParser()
-        plain_text = chain.invoke({"user_description": user_description})
+        plain_text = invoke_with_backoff(lambda: chain.invoke({"user_description": user_description}))
         return ExplainerOutput(
             plain_summary=plain_text,
             eligible_scheme_count=0,
@@ -110,10 +110,12 @@ def run_explainer_agent(
 
     schemes_summary = _build_schemes_summary(application_guides)
     chain = EXPLAINER_PROMPT | llm | StrOutputParser()
-    plain_text = chain.invoke({
-        "user_description": user_description,
-        "schemes_summary": schemes_summary,
-    })
+    plain_text = invoke_with_backoff(
+        lambda: chain.invoke({
+            "user_description": user_description,
+            "schemes_summary": schemes_summary,
+        })
+    )
 
     print(f"[ExplainerAgent] Summary generated for {len(application_guides)} schemes.")
 

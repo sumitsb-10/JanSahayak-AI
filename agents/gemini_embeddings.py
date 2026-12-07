@@ -28,21 +28,26 @@ class GeminiRESTEmbeddings(Embeddings):
         self.api_key = api_key or config.GOOGLE_API_KEY
 
     def _embed_single(self, text: str) -> List[float]:
-        url = f"{_BASE_URL}:embedContent?key={self.api_key}"
+        url = f"{_BASE_URL}:embedContent"
         payload = {
             "model": "models/gemini-embedding-001",
             "content": {"parts": [{"text": text}]},
         }
-        resp = httpx.post(url, json=payload, timeout=30)
+        resp = httpx.post(
+            url,
+            json=payload,
+            headers={"x-goog-api-key": self.api_key},
+            timeout=30,
+        )
         if resp.status_code != 200:
             raise RuntimeError(
-                f"Gemini embedding API error {resp.status_code}: {resp.text[:300]}"
+                f"Gemini embedding API error {resp.status_code}"
             )
         return resp.json()["embedding"]["values"]
 
     def _embed_batch(self, texts: List[str]) -> List[List[float]]:
         """Batch embed via batchEmbedContents endpoint."""
-        url = f"https://generativelanguage.googleapis.com/v1beta/models/gemini-embedding-001:batchEmbedContents?key={self.api_key}"
+        url = f"{_BASE_URL}:batchEmbedContents"
         requests_payload = [
             {
                 "model": "models/gemini-embedding-001",
@@ -51,11 +56,14 @@ class GeminiRESTEmbeddings(Embeddings):
             for t in texts
         ]
         resp = httpx.post(
-            url, json={"requests": requests_payload}, timeout=60
+            url,
+            json={"requests": requests_payload},
+            headers={"x-goog-api-key": self.api_key},
+            timeout=60,
         )
         if resp.status_code != 200:
             raise RuntimeError(
-                f"Gemini batch embedding API error {resp.status_code}: {resp.text[:300]}"
+                f"Gemini batch embedding API error {resp.status_code}"
             )
         return [e["values"] for e in resp.json()["embeddings"]]
 

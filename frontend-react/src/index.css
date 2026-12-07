@@ -1,0 +1,26 @@
+@import "tailwindcss";
+
+@layer base {
+  body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    background-color: #f8fafc;
+    color: #0f172a;
+  }
+}
+
+/* Subtle civic-tech utility tokens */
+.bg-navy {
+  background-color: #0f2744;
+}
+.text-navy {
+  color: #0f2744;
+}
+.border-navy {
+  border-color: #0f2744;
+}
+.bg-teal-accent {
+  background-color: #0d9488;
+}
+.text-teal-accent {
+  color: #0d9488;
+}

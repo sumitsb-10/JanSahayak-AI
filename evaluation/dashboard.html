@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JanSahayak AI — QA Evaluation Dashboard</title>
+<style>
+:root { --bg:#0b1220; --panel:#121c2f; --text:#e6edf7; --muted:#93a4c0;
+        --green:#2fbf71; --red:#e5484d; --accent:#5aa9ff; }
+* { box-sizing:border-box; }
+body { margin:0; font-family:Segoe UI, system-ui, sans-serif; background:var(--bg);
+        color:var(--text); }
+header { padding:32px 40px 12px; }
+h1 { margin:0 0 6px; font-size:26px; }
+.subtitle { color:var(--muted); font-size:14px; }
+.grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+         gap:16px; padding:20px 40px; }
+.card { background:var(--panel); border:1px solid #1f2d47; border-radius:12px;
+         padding:18px; }
+.label { color:var(--muted); font-size:12px; text-transform:uppercase;
+          letter-spacing:.08em; }
+.value { font-size:30px; font-weight:700; margin:8px 0 2px; color:var(--accent); }
+.sub { color:var(--muted); font-size:12px; }
+section { padding:10px 40px 30px; }
+h2 { font-size:18px; margin:18px 0 10px; }
+table { width:100%; border-collapse:collapse; background:var(--panel);
+         border-radius:10px; overflow:hidden; font-size:13px; }
+th,td { padding:9px 12px; text-align:left; border-bottom:1px solid #1f2d47; }
+th { color:var(--muted); font-weight:600; background:#0f1829; }
+tr.fail td { color:#ffb3b5; }
+.badge { display:inline-block; padding:2px 8px; border-radius:999px;
+          font-size:11px; background:#173428; color:var(--green); }
+footer { color:var(--muted); font-size:12px; padding:0 40px 40px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>JanSahayak AI — QA Evaluation Dashboard</h1>
+  <div class="subtitle">Generated 2026-12-07T18:01:04.458501+00:00 · dataset: 29 synthetic cases ·
+  all figures from an actual run of <code>evaluation/run_evaluation.py</code></div>
+</header>
+<div class="grid"><div class="card"><div class="label">Eligibility accuracy</div>
+        <div class="value">100.0%</div><div class="sub">29 / 29 decisions</div></div>
+<div class="card"><div class="label">Rule metadata</div>
+        <div class="value">100.0%</div><div class="sub">94 / 94 rules</div></div>
+<div class="card"><div class="label">Verbatim grounding</div>
+        <div class="value">100.0%</div><div class="sub">94 / 94 quotations</div></div>
+<div class="card"><div class="label">Missing-info detection</div>
+        <div class="value">100.0%</div><div class="sub">4 / 4 cases</div></div>
+<div class="card"><div class="label">Evidence completeness</div>
+        <div class="value">100.0%</div><div class="sub">94 / 94 references</div></div>
+<div class="card"><div class="label">API success rate</div>
+        <div class="value">100.0%</div><div class="sub">30 / 30 requests</div></div>
+<div class="card"><div class="label">Pytest suite</div>
+        <div class="value">165</div><div class="sub">passed · 0 failed · 25 skipped</div></div></div>
+<section>
+  <h2>API latency (local TestClient, pipeline mocked)</h2>
+  <table>
+    <tr><th>Mean</th><th>p50</th><th>p95</th><th>Max</th><th>Requests</th></tr>
+    <tr><td>10.01 ms</td><td>6.02 ms</td>
+        <td>14.23 ms</td><td>95.94 ms</td>
+        <td>30</td></tr>
+  </table>
+</section>
+<section>
+  <h2>Pytest suite (<code>evaluation\results\pytest_verbose.txt</code>)</h2>
+  <table>
+    <tr><th>Passed</th><th>Failed</th><th>Skipped</th><th>Duration</th></tr>
+    <tr><td>165</td><td>0</td>
+        <td>25</td><td>7.82s</td></tr>
+  </table>
+</section>
+<section>
+  <h2>Accuracy by scenario</h2>
+  <table><tr><th>Scenario</th><th>Correct</th><th>Total</th><th>Rate</th></tr>
+  <tr><td>age boundary - above maximum</td><td>1</td><td>1</td><td>100.0%</td></tr>
+<tr><td>age boundary - below minimum</td><td>1</td><td>1</td><td>100.0%</td></tr>
+<tr><td>age boundary - inclusive lower bound</td><td>1</td><td>1</td><td>100.0%</td></tr>
+<tr><td>age boundary - inclusive upper bound</td><td>1</td><td>1</td><td>100.0%</td></tr>
+<tr><td>age boundary - senior citizen below</td><td>1</td><td>1</td><td>100.0%</td></tr>
+<tr><td>age boundary - senior citizen inclusive</td><td>1</td><td>1</td><td>100.0%</td></tr>
+<tr><td>alternative pathway - girl child welfare</td><td>1</td><td>1</td><td>100.0%</td></tr>
+<tr><td>conflicting location and housing rules</td><td>1</td><td>1</td><td>100.0%</td></tr>
+<tr><td>conflicting scheme rules - exclusion wins</td><td>1</td><td>1</td><td>100.0%</td></tr>
+<tr><td>exclusion condition</td><td>1</td><td>1</td><td>100.0%</td></tr>
+<tr><td>exclusion condition - income taxpayer</td><td>1</td><td>1</td><td>100.0%</td></tr>
+<tr><td>free-text extraction - LPG alternative</td><td>1</td><td>1</td><td>100.0%</td></tr>
+<tr><td>free-text extraction - scholarship</td><td>1</td><td>1</td><td>100.0%</td></tr>
+<tr><td>free-text extraction - senior citizen</td><td>1</td><td>1</td><td>100.0%</td></tr>
+<tr><td>gender restriction</td><td>1</td><td>1</td><td>100.0%</td></tr>
+<tr><td>human verification required on matched rule</td><td>1</td><td>1</td><td>100.0%</td></tr>
+<tr><td>income above threshold</td><td>1</td><td>1</td><td>100.0%</td></tr>
+<tr><td>income below threshold</td><td>1</td><td>1</td><td>100.0%</td></tr>
+<tr><td>income boundary equality</td><td>1</td><td>1</td><td>100.0%</td></tr>
+<tr><td>location-restricted community scheme</td><td>1</td><td>1</td><td>100.0%</td></tr>
+<tr><td>missing mandatory document</td><td>1</td><td>1</td><td>100.0%</td></tr>
+<tr><td>missing mandatory information</td><td>1</td><td>1</td><td>100.0%</td></tr>
+<tr><td>missing mandatory information - LPG status</td><td>1</td><td>1</td><td>100.0%</td></tr>
+<tr><td>multiple alternative eligibility conditions</td><td>1</td><td>1</td><td>100.0%</td></tr>
+<tr><td>multiple alternative eligibility conditions - SECC</td><td>1</td><td>1</td><td>100.0%</td></tr>
+<tr><td>multiple alternatives all fail</td><td>1</td><td>1</td><td>100.0%</td></tr>
+<tr><td>positive maternity eligibility</td><td>1</td><td>1</td><td>100.0%</td></tr>
+<tr><td>profile validation / missing mandatory information</td><td>1</td><td>1</td><td>100.0%</td></tr>
+<tr><td>residential electricity consumer</td><td>1</td><td>1</td><td>100.0%</td></tr></table>
+</section>
+<section>
+  <h2>Case results</h2>
+  <table>
+    <tr><th>Case</th><th>Scheme</th><th>Expected</th><th>Actual</th><th>Result</th>
+        <th>Completeness</th><th>Evidence refs</th></tr>
+    <tr class='pass'><td>profile_incomplete_pmkisan</td><td>pm_kisan</td><td>NEEDS_MORE_INFORMATION</td><td>NEEDS_MORE_INFORMATION</td><td>PASS</td><td>33%</td><td>5</td></tr><tr class='pass'><td>missing_mandatory_land</td><td>pm_kisan</td><td>NEEDS_MORE_INFORMATION</td><td>NEEDS_MORE_INFORMATION</td><td>PASS</td><td>67%</td><td>5</td></tr><tr class='pass'><td>income_below_nsp</td><td>nsp_scholarship</td><td>POTENTIALLY_ELIGIBLE</td><td>POTENTIALLY_ELIGIBLE</td><td>PASS</td><td>100%</td><td>3</td></tr><tr class='pass'><td>income_equal_nsp</td><td>nsp_scholarship</td><td>POTENTIALLY_ELIGIBLE</td><td>POTENTIALLY_ELIGIBLE</td><td>PASS</td><td>100%</td><td>3</td></tr><tr class='pass'><td>income_above_nsp</td><td>nsp_scholarship</td><td>NOT_ELIGIBLE</td><td>NOT_ELIGIBLE</td><td>PASS</td><td>100%</td><td>3</td></tr><tr class='pass'><td>age_lower_mudra</td><td>mudra_loan</td><td>POTENTIALLY_ELIGIBLE</td><td>POTENTIALLY_ELIGIBLE</td><td>PASS</td><td>100%</td><td>2</td></tr><tr class='pass'><td>age_below_mudra</td><td>mudra_loan</td><td>NOT_ELIGIBLE</td><td>NOT_ELIGIBLE</td><td>PASS</td><td>100%</td><td>2</td></tr><tr class='pass'><td>age_upper_atp</td><td>nps_atal_pension</td><td>POTENTIALLY_ELIGIBLE</td><td>POTENTIALLY_ELIGIBLE</td><td>PASS</td><td>100%</td><td>4</td></tr><tr class='pass'><td>age_over_atp</td><td>nps_atal_pension</td><td>NOT_ELIGIBLE</td><td>NOT_ELIGIBLE</td><td>PASS</td><td>100%</td><td>4</td></tr><tr class='pass'><td>alternative_standup_woman</td><td>standup_india</td><td>REQUIRES_HUMAN_REVIEW</td><td>REQUIRES_HUMAN_REVIEW</td><td>PASS</td><td>100%</td><td>4</td></tr><tr class='pass'><td>alternative_all_fail_ujjwala</td><td>ujjwala_yojana</td><td>NOT_ELIGIBLE</td><td>NOT_ELIGIBLE</td><td>PASS</td><td>100%</td><td>5</td></tr><tr class='pass'><td>exclusion_pmkisan_govt</td><td>pm_kisan</td><td>NOT_ELIGIBLE</td><td>NOT_ELIGIBLE</td><td>PASS</td><td>100%</td><td>5</td></tr><tr class='pass'><td>exclusion_eshram_taxpayer</td><td>e_shram</td><td>NOT_ELIGIBLE</td><td>NOT_ELIGIBLE</td><td>PASS</td><td>100%</td><td>4</td></tr><tr class='pass'><td>conflict_pmkisan_taxpayer</td><td>pm_kisan</td><td>NOT_ELIGIBLE</td><td>NOT_ELIGIBLE</td><td>PASS</td><td>100%</td><td>5</td></tr><tr class='pass'><td>conflict_pmay_urban_kutcha</td><td>pmay_gramin</td><td>NOT_ELIGIBLE</td><td>NOT_ELIGIBLE</td><td>PASS</td><td>100%</td><td>2</td></tr><tr class='pass'><td>senior_pmvvy_boundary</td><td>pmvvy</td><td>POTENTIALLY_ELIGIBLE</td><td>POTENTIALLY_ELIGIBLE</td><td>PASS</td><td>100%</td><td>1</td></tr><tr class='pass'><td>senior_pmvvy_below</td><td>pmvvy</td><td>NOT_ELIGIBLE</td><td>NOT_ELIGIBLE</td><td>PASS</td><td>100%</td><td>1</td></tr><tr class='pass'><td>missing_doc_pmkisan</td><td>pm_kisan</td><td>NEEDS_MORE_INFORMATION</td><td>NEEDS_MORE_INFORMATION</td><td>PASS</td><td>100%</td><td>5</td></tr><tr class='pass'><td>gender_ujjwala_man</td><td>ujjwala_yojana</td><td>NOT_ELIGIBLE</td><td>NOT_ELIGIBLE</td><td>PASS</td><td>100%</td><td>5</td></tr><tr class='pass'><td>missing_lpg_ujjwala</td><td>ujjwala_yojana</td><td>NEEDS_MORE_INFORMATION</td><td>NEEDS_MORE_INFORMATION</td><td>PASS</td><td>75%</td><td>5</td></tr><tr class='pass'><td>pregnant_pmmvy</td><td>pm_matru_vandana</td><td>POTENTIALLY_ELIGIBLE</td><td>POTENTIALLY_ELIGIBLE</td><td>PASS</td><td>100%</td><td>3</td></tr><tr class='pass'><td>alternative_ayushman_sc</td><td>ayushman_bharat</td><td>REQUIRES_HUMAN_REVIEW</td><td>REQUIRES_HUMAN_REVIEW</td><td>PASS</td><td>100%</td><td>3</td></tr><tr class='pass'><td>housing_pmay_rural_kutcha</td><td>pmay_gramin</td><td>REQUIRES_HUMAN_REVIEW</td><td>REQUIRES_HUMAN_REVIEW</td><td>PASS</td><td>100%</td><td>2</td></tr><tr class='pass'><td>girl_child_bbbp</td><td>bbbp_pc_pndt</td><td>REQUIRES_HUMAN_REVIEW</td><td>REQUIRES_HUMAN_REVIEW</td><td>PASS</td><td>100%</td><td>2</td></tr><tr class='pass'><td>rural_road_pmgsy</td><td>pmgsy</td><td>REQUIRES_HUMAN_REVIEW</td><td>REQUIRES_HUMAN_REVIEW</td><td>PASS</td><td>100%</td><td>1</td></tr><tr class='pass'><td>rooftop_solar_surya_ghar</td><td>pm_surya_ghar</td><td>REQUIRES_HUMAN_REVIEW</td><td>REQUIRES_HUMAN_REVIEW</td><td>PASS</td><td>100%</td><td>1</td></tr><tr class='pass'><td>description_only_senior</td><td>pmvvy</td><td>POTENTIALLY_ELIGIBLE</td><td>POTENTIALLY_ELIGIBLE</td><td>PASS</td><td>100%</td><td>1</td></tr><tr class='pass'><td>description_only_ujjwala</td><td>ujjwala_yojana</td><td>POTENTIALLY_ELIGIBLE</td><td>POTENTIALLY_ELIGIBLE</td><td>PASS</td><td>100%</td><td>5</td></tr><tr class='pass'><td>description_only_nsp</td><td>nsp_scholarship</td><td>POTENTIALLY_ELIGIBLE</td><td>POTENTIALLY_ELIGIBLE</td><td>PASS</td><td>100%</td><td>3</td></tr>
+  </table>
+</section>
+<footer>
+  Scope: synthetic dataset, per-scheme deterministic evaluation; API reliability measured
+  locally with the LLM pipeline mocked. No live model or network calls. See
+  <code>evaluation/results/EVALUATION.md</code> for limitations.
+</footer>
+</body>
+</html>

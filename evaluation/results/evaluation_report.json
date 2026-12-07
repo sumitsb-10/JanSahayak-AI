@@ -1,0 +1,777 @@
+{
+  "generated_at": "2026-12-07T18:01:04.458501+00:00",
+  "dataset_path": "evaluation\\dataset.json",
+  "cases": [
+    {
+      "id": "profile_incomplete_pmkisan",
+      "scenario": "profile validation / missing mandatory information",
+      "schemes": [
+        {
+          "scheme_id": "pm_kisan",
+          "scheme_title": "PM-KISAN (Pradhan Mantri Kisan Samman Nidhi)",
+          "expected": "NEEDS_MORE_INFORMATION",
+          "actual": "NEEDS_MORE_INFORMATION",
+          "correct": true,
+          "eligible": false,
+          "confidence": "low",
+          "data_completeness": 33,
+          "missing_information": [
+            "has_aadhaar",
+            "owns_agricultural_land"
+          ],
+          "disqualifiers": [],
+          "evidence_count": 5
+        }
+      ]
+    },
+    {
+      "id": "missing_mandatory_land",
+      "scenario": "missing mandatory information",
+      "schemes": [
+        {
+          "scheme_id": "pm_kisan",
+          "scheme_title": "PM-KISAN (Pradhan Mantri Kisan Samman Nidhi)",
+          "expected": "NEEDS_MORE_INFORMATION",
+          "actual": "NEEDS_MORE_INFORMATION",
+          "correct": true,
+          "eligible": false,
+          "confidence": "low",
+          "data_completeness": 67,
+          "missing_information": [
+            "owns_agricultural_land"
+          ],
+          "disqualifiers": [],
+          "evidence_count": 5
+        }
+      ]
+    },
+    {
+      "id": "income_below_nsp",
+      "scenario": "income below threshold",
+      "schemes": [
+        {
+          "scheme_id": "nsp_scholarship",
+          "scheme_title": "National Scholarship Portal (NSP) – Central Sector Scheme",
+          "expected": "POTENTIALLY_ELIGIBLE",
+          "actual": "POTENTIALLY_ELIGIBLE",
+          "correct": true,
+          "eligible": true,
+          "confidence": "high",
+          "data_completeness": 100,
+          "missing_information": [],
+          "disqualifiers": [],
+          "evidence_count": 3
+        }
+      ]
+    },
+    {
+      "id": "income_equal_nsp",
+      "scenario": "income boundary equality",
+      "schemes": [
+        {
+          "scheme_id": "nsp_scholarship",
+          "scheme_title": "National Scholarship Portal (NSP) – Central Sector Scheme",
+          "expected": "POTENTIALLY_ELIGIBLE",
+          "actual": "POTENTIALLY_ELIGIBLE",
+          "correct": true,
+          "eligible": true,
+          "confidence": "high",
+          "data_completeness": 100,
+          "missing_information": [],
+          "disqualifiers": [],
+          "evidence_count": 3
+        }
+      ]
+    },
+    {
+      "id": "income_above_nsp",
+      "scenario": "income above threshold",
+      "schemes": [
+        {
+          "scheme_id": "nsp_scholarship",
+          "scheme_title": "National Scholarship Portal (NSP) – Central Sector Scheme",
+          "expected": "NOT_ELIGIBLE",
+          "actual": "NOT_ELIGIBLE",
+          "correct": true,
+          "eligible": false,
+          "confidence": "high",
+          "data_completeness": 100,
+          "missing_information": [],
+          "disqualifiers": [
+            "Requires <= 800000, got 1200000"
+          ],
+          "evidence_count": 3
+        }
+      ]
+    },
+    {
+      "id": "age_lower_mudra",
+      "scenario": "age boundary - inclusive lower bound",
+      "schemes": [
+        {
+          "scheme_id": "mudra_loan",
+          "scheme_title": "Pradhan Mantri MUDRA Yojana (PMMY)",
+          "expected": "POTENTIALLY_ELIGIBLE",
+          "actual": "POTENTIALLY_ELIGIBLE",
+          "correct": true,
+          "eligible": true,
+          "confidence": "high",
+          "data_completeness": 100,
+          "missing_information": [],
+          "disqualifiers": [],
+          "evidence_count": 2
+        }
+      ]
+    },
+    {
+      "id": "age_below_mudra",
+      "scenario": "age boundary - below minimum",
+      "schemes": [
+        {
+          "scheme_id": "mudra_loan",
+          "scheme_title": "Pradhan Mantri MUDRA Yojana (PMMY)",
+          "expected": "NOT_ELIGIBLE",
+          "actual": "NOT_ELIGIBLE",
+          "correct": true,
+          "eligible": false,
+          "confidence": "high",
+          "data_completeness": 100,
+          "missing_information": [],
+          "disqualifiers": [
+            "Requires >= 18, got 17"
+          ],
+          "evidence_count": 2
+        }
+      ]
+    },
+    {
+      "id": "age_upper_atp",
+      "scenario": "age boundary - inclusive upper bound",
+      "schemes": [
+        {
+          "scheme_id": "nps_atal_pension",
+          "scheme_title": "Atal Pension Yojana (APY)",
+          "expected": "POTENTIALLY_ELIGIBLE",
+          "actual": "POTENTIALLY_ELIGIBLE",
+          "correct": true,
+          "eligible": true,
+          "confidence": "high",
+          "data_completeness": 100,
+          "missing_information": [],
+          "disqualifiers": [],
+          "evidence_count": 4
+        }
+      ]
+    },
+    {
+      "id": "age_over_atp",
+      "scenario": "age boundary - above maximum",
+      "schemes": [
+        {
+          "scheme_id": "nps_atal_pension",
+          "scheme_title": "Atal Pension Yojana (APY)",
+          "expected": "NOT_ELIGIBLE",
+          "actual": "NOT_ELIGIBLE",
+          "correct": true,
+          "eligible": false,
+          "confidence": "high",
+          "data_completeness": 100,
+          "missing_information": [],
+          "disqualifiers": [
+            "Requires 18–40, got 41"
+          ],
+          "evidence_count": 4
+        }
+      ]
+    },
+    {
+      "id": "alternative_standup_woman",
+      "scenario": "multiple alternative eligibility conditions",
+      "schemes": [
+        {
+          "scheme_id": "standup_india",
+          "scheme_title": "Stand-Up India Scheme",
+          "expected": "REQUIRES_HUMAN_REVIEW",
+          "actual": "REQUIRES_HUMAN_REVIEW",
+          "correct": true,
+          "eligible": true,
+          "confidence": "medium",
+          "data_completeness": 100,
+          "missing_information": [],
+          "disqualifiers": [],
+          "evidence_count": 4
+        }
+      ]
+    },
+    {
+      "id": "alternative_all_fail_ujjwala",
+      "scenario": "multiple alternatives all fail",
+      "schemes": [
+        {
+          "scheme_id": "ujjwala_yojana",
+          "scheme_title": "Pradhan Mantri Ujjwala Yojana (PMUY) 2.0",
+          "expected": "NOT_ELIGIBLE",
+          "actual": "NOT_ELIGIBLE",
+          "correct": true,
+          "eligible": false,
+          "confidence": "high",
+          "data_completeness": 100,
+          "missing_information": [],
+          "disqualifiers": [
+            "Did not meet any alternative pathway in ujjwala_cat"
+          ],
+          "evidence_count": 5
+        }
+      ]
+    },
+    {
+      "id": "exclusion_pmkisan_govt",
+      "scenario": "exclusion condition",
+      "schemes": [
+        {
+          "scheme_id": "pm_kisan",
+          "scheme_title": "PM-KISAN (Pradhan Mantri Kisan Samman Nidhi)",
+          "expected": "NOT_ELIGIBLE",
+          "actual": "NOT_ELIGIBLE",
+          "correct": true,
+          "eligible": false,
+          "confidence": "high",
+          "data_completeness": 100,
+          "missing_information": [],
+          "disqualifiers": [
+            "Excluded: Serving or retired Central/State Government employees are excluded"
+          ],
+          "evidence_count": 5
+        }
+      ]
+    },
+    {
+      "id": "exclusion_eshram_taxpayer",
+      "scenario": "exclusion condition - income taxpayer",
+      "schemes": [
+        {
+          "scheme_id": "e_shram",
+          "scheme_title": "e-Shram Portal – Unorganised Workers Registration",
+          "expected": "NOT_ELIGIBLE",
+          "actual": "NOT_ELIGIBLE",
+          "correct": true,
+          "eligible": false,
+          "confidence": "high",
+          "data_completeness": 100,
+          "missing_information": [],
+          "disqualifiers": [
+            "Excluded: Must NOT be an income tax payer"
+          ],
+          "evidence_count": 4
+        }
+      ]
+    },
+    {
+      "id": "conflict_pmkisan_taxpayer",
+      "scenario": "conflicting scheme rules - exclusion wins",
+      "schemes": [
+        {
+          "scheme_id": "pm_kisan",
+          "scheme_title": "PM-KISAN (Pradhan Mantri Kisan Samman Nidhi)",
+          "expected": "NOT_ELIGIBLE",
+          "actual": "NOT_ELIGIBLE",
+          "correct": true,
+          "eligible": false,
+          "confidence": "high",
+          "data_completeness": 100,
+          "missing_information": [],
+          "disqualifiers": [
+            "Excluded: Income taxpayers in the last assessment year are excluded"
+          ],
+          "evidence_count": 5
+        }
+      ]
+    },
+    {
+      "id": "conflict_pmay_urban_kutcha",
+      "scenario": "conflicting location and housing rules",
+      "schemes": [
+        {
+          "scheme_id": "pmay_gramin",
+          "scheme_title": "Pradhan Mantri Awaas Yojana – Gramin (PMAY-G)",
+          "expected": "NOT_ELIGIBLE",
+          "actual": "NOT_ELIGIBLE",
+          "correct": true,
+          "eligible": false,
+          "confidence": "high",
+          "data_completeness": 100,
+          "missing_information": [],
+          "disqualifiers": [
+            "Requires Rural, got Urban"
+          ],
+          "evidence_count": 2
+        }
+      ]
+    },
+    {
+      "id": "senior_pmvvy_boundary",
+      "scenario": "age boundary - senior citizen inclusive",
+      "schemes": [
+        {
+          "scheme_id": "pmvvy",
+          "scheme_title": "Pradhan Mantri Vaya Vandana Yojana (PMVVY)",
+          "expected": "POTENTIALLY_ELIGIBLE",
+          "actual": "POTENTIALLY_ELIGIBLE",
+          "correct": true,
+          "eligible": true,
+          "confidence": "high",
+          "data_completeness": 100,
+          "missing_information": [],
+          "disqualifiers": [],
+          "evidence_count": 1
+        }
+      ]
+    },
+    {
+      "id": "senior_pmvvy_below",
+      "scenario": "age boundary - senior citizen below",
+      "schemes": [
+        {
+          "scheme_id": "pmvvy",
+          "scheme_title": "Pradhan Mantri Vaya Vandana Yojana (PMVVY)",
+          "expected": "NOT_ELIGIBLE",
+          "actual": "NOT_ELIGIBLE",
+          "correct": true,
+          "eligible": false,
+          "confidence": "high",
+          "data_completeness": 100,
+          "missing_information": [],
+          "disqualifiers": [
+            "Requires >= 60, got 59"
+          ],
+          "evidence_count": 1
+        }
+      ]
+    },
+    {
+      "id": "missing_doc_pmkisan",
+      "scenario": "missing mandatory document",
+      "schemes": [
+        {
+          "scheme_id": "pm_kisan",
+          "scheme_title": "PM-KISAN (Pradhan Mantri Kisan Samman Nidhi)",
+          "expected": "NEEDS_MORE_INFORMATION",
+          "actual": "NEEDS_MORE_INFORMATION",
+          "correct": true,
+          "eligible": false,
+          "confidence": "low",
+          "data_completeness": 100,
+          "missing_information": [
+            "has_aadhaar"
+          ],
+          "disqualifiers": [],
+          "evidence_count": 5
+        }
+      ]
+    },
+    {
+      "id": "gender_ujjwala_man",
+      "scenario": "gender restriction",
+      "schemes": [
+        {
+          "scheme_id": "ujjwala_yojana",
+          "scheme_title": "Pradhan Mantri Ujjwala Yojana (PMUY) 2.0",
+          "expected": "NOT_ELIGIBLE",
+          "actual": "NOT_ELIGIBLE",
+          "correct": true,
+          "eligible": false,
+          "confidence": "high",
+          "data_completeness": 100,
+          "missing_information": [],
+          "disqualifiers": [
+            "Requires Woman, got Man"
+          ],
+          "evidence_count": 5
+        }
+      ]
+    },
+    {
+      "id": "missing_lpg_ujjwala",
+      "scenario": "missing mandatory information - LPG status",
+      "schemes": [
+        {
+          "scheme_id": "ujjwala_yojana",
+          "scheme_title": "Pradhan Mantri Ujjwala Yojana (PMUY) 2.0",
+          "expected": "NEEDS_MORE_INFORMATION",
+          "actual": "NEEDS_MORE_INFORMATION",
+          "correct": true,
+          "eligible": false,
+          "confidence": "low",
+          "data_completeness": 75,
+          "missing_information": [
+            "has_lpg_connection"
+          ],
+          "disqualifiers": [],
+          "evidence_count": 5
+        }
+      ]
+    },
+    {
+      "id": "pregnant_pmmvy",
+      "scenario": "positive maternity eligibility",
+      "schemes": [
+        {
+          "scheme_id": "pm_matru_vandana",
+          "scheme_title": "Pradhan Mantri Matru Vandana Yojana (PMMVY)",
+          "expected": "POTENTIALLY_ELIGIBLE",
+          "actual": "POTENTIALLY_ELIGIBLE",
+          "correct": true,
+          "eligible": true,
+          "confidence": "high",
+          "data_completeness": 100,
+          "missing_information": [],
+          "disqualifiers": [],
+          "evidence_count": 3
+        }
+      ]
+    },
+    {
+      "id": "alternative_ayushman_sc",
+      "scenario": "multiple alternative eligibility conditions - SECC",
+      "schemes": [
+        {
+          "scheme_id": "ayushman_bharat",
+          "scheme_title": "Ayushman Bharat – Pradhan Mantri Jan Arogya Yojana (PM-JAY)",
+          "expected": "REQUIRES_HUMAN_REVIEW",
+          "actual": "REQUIRES_HUMAN_REVIEW",
+          "correct": true,
+          "eligible": true,
+          "confidence": "medium",
+          "data_completeness": 100,
+          "missing_information": [],
+          "disqualifiers": [],
+          "evidence_count": 3
+        }
+      ]
+    },
+    {
+      "id": "housing_pmay_rural_kutcha",
+      "scenario": "human verification required on matched rule",
+      "schemes": [
+        {
+          "scheme_id": "pmay_gramin",
+          "scheme_title": "Pradhan Mantri Awaas Yojana – Gramin (PMAY-G)",
+          "expected": "REQUIRES_HUMAN_REVIEW",
+          "actual": "REQUIRES_HUMAN_REVIEW",
+          "correct": true,
+          "eligible": true,
+          "confidence": "medium",
+          "data_completeness": 100,
+          "missing_information": [],
+          "disqualifiers": [],
+          "evidence_count": 2
+        }
+      ]
+    },
+    {
+      "id": "girl_child_bbbp",
+      "scenario": "alternative pathway - girl child welfare",
+      "schemes": [
+        {
+          "scheme_id": "bbbp_pc_pndt",
+          "scheme_title": "Beti Bachao Beti Padhao (BBBP) Scheme",
+          "expected": "REQUIRES_HUMAN_REVIEW",
+          "actual": "REQUIRES_HUMAN_REVIEW",
+          "correct": true,
+          "eligible": true,
+          "confidence": "medium",
+          "data_completeness": 100,
+          "missing_information": [],
+          "disqualifiers": [],
+          "evidence_count": 2
+        }
+      ]
+    },
+    {
+      "id": "rural_road_pmgsy",
+      "scenario": "location-restricted community scheme",
+      "schemes": [
+        {
+          "scheme_id": "pmgsy",
+          "scheme_title": "Pradhan Mantri Gram Sadak Yojana (PMGSY)",
+          "expected": "REQUIRES_HUMAN_REVIEW",
+          "actual": "REQUIRES_HUMAN_REVIEW",
+          "correct": true,
+          "eligible": true,
+          "confidence": "medium",
+          "data_completeness": 100,
+          "missing_information": [],
+          "disqualifiers": [],
+          "evidence_count": 1
+        }
+      ]
+    },
+    {
+      "id": "rooftop_solar_surya_ghar",
+      "scenario": "residential electricity consumer",
+      "schemes": [
+        {
+          "scheme_id": "pm_surya_ghar",
+          "scheme_title": "PM Surya Ghar: Muft Bijli Yojana",
+          "expected": "REQUIRES_HUMAN_REVIEW",
+          "actual": "REQUIRES_HUMAN_REVIEW",
+          "correct": true,
+          "eligible": true,
+          "confidence": "medium",
+          "data_completeness": 100,
+          "missing_information": [],
+          "disqualifiers": [],
+          "evidence_count": 1
+        }
+      ]
+    },
+    {
+      "id": "description_only_senior",
+      "scenario": "free-text extraction - senior citizen",
+      "schemes": [
+        {
+          "scheme_id": "pmvvy",
+          "scheme_title": "Pradhan Mantri Vaya Vandana Yojana (PMVVY)",
+          "expected": "POTENTIALLY_ELIGIBLE",
+          "actual": "POTENTIALLY_ELIGIBLE",
+          "correct": true,
+          "eligible": true,
+          "confidence": "high",
+          "data_completeness": 100,
+          "missing_information": [],
+          "disqualifiers": [],
+          "evidence_count": 1
+        }
+      ]
+    },
+    {
+      "id": "description_only_ujjwala",
+      "scenario": "free-text extraction - LPG alternative",
+      "schemes": [
+        {
+          "scheme_id": "ujjwala_yojana",
+          "scheme_title": "Pradhan Mantri Ujjwala Yojana (PMUY) 2.0",
+          "expected": "POTENTIALLY_ELIGIBLE",
+          "actual": "POTENTIALLY_ELIGIBLE",
+          "correct": true,
+          "eligible": true,
+          "confidence": "high",
+          "data_completeness": 100,
+          "missing_information": [],
+          "disqualifiers": [],
+          "evidence_count": 5
+        }
+      ]
+    },
+    {
+      "id": "description_only_nsp",
+      "scenario": "free-text extraction - scholarship",
+      "schemes": [
+        {
+          "scheme_id": "nsp_scholarship",
+          "scheme_title": "National Scholarship Portal (NSP) – Central Sector Scheme",
+          "expected": "POTENTIALLY_ELIGIBLE",
+          "actual": "POTENTIALLY_ELIGIBLE",
+          "correct": true,
+          "eligible": true,
+          "confidence": "high",
+          "data_completeness": 100,
+          "missing_information": [],
+          "disqualifiers": [],
+          "evidence_count": 3
+        }
+      ]
+    }
+  ],
+  "metrics": {
+    "eligibility_accuracy": {
+      "correct": 29,
+      "total": 29,
+      "rate": 1.0,
+      "by_scenario": {
+        "age boundary - above maximum": {
+          "correct": 1,
+          "total": 1,
+          "rate": 1.0
+        },
+        "age boundary - below minimum": {
+          "correct": 1,
+          "total": 1,
+          "rate": 1.0
+        },
+        "age boundary - inclusive lower bound": {
+          "correct": 1,
+          "total": 1,
+          "rate": 1.0
+        },
+        "age boundary - inclusive upper bound": {
+          "correct": 1,
+          "total": 1,
+          "rate": 1.0
+        },
+        "age boundary - senior citizen below": {
+          "correct": 1,
+          "total": 1,
+          "rate": 1.0
+        },
+        "age boundary - senior citizen inclusive": {
+          "correct": 1,
+          "total": 1,
+          "rate": 1.0
+        },
+        "alternative pathway - girl child welfare": {
+          "correct": 1,
+          "total": 1,
+          "rate": 1.0
+        },
+        "conflicting location and housing rules": {
+          "correct": 1,
+          "total": 1,
+          "rate": 1.0
+        },
+        "conflicting scheme rules - exclusion wins": {
+          "correct": 1,
+          "total": 1,
+          "rate": 1.0
+        },
+        "exclusion condition": {
+          "correct": 1,
+          "total": 1,
+          "rate": 1.0
+        },
+        "exclusion condition - income taxpayer": {
+          "correct": 1,
+          "total": 1,
+          "rate": 1.0
+        },
+        "free-text extraction - LPG alternative": {
+          "correct": 1,
+          "total": 1,
+          "rate": 1.0
+        },
+        "free-text extraction - scholarship": {
+          "correct": 1,
+          "total": 1,
+          "rate": 1.0
+        },
+        "free-text extraction - senior citizen": {
+          "correct": 1,
+          "total": 1,
+          "rate": 1.0
+        },
+        "gender restriction": {
+          "correct": 1,
+          "total": 1,
+          "rate": 1.0
+        },
+        "human verification required on matched rule": {
+          "correct": 1,
+          "total": 1,
+          "rate": 1.0
+        },
+        "income above threshold": {
+          "correct": 1,
+          "total": 1,
+          "rate": 1.0
+        },
+        "income below threshold": {
+          "correct": 1,
+          "total": 1,
+          "rate": 1.0
+        },
+        "income boundary equality": {
+          "correct": 1,
+          "total": 1,
+          "rate": 1.0
+        },
+        "location-restricted community scheme": {
+          "correct": 1,
+          "total": 1,
+          "rate": 1.0
+        },
+        "missing mandatory document": {
+          "correct": 1,
+          "total": 1,
+          "rate": 1.0
+        },
+        "missing mandatory information": {
+          "correct": 1,
+          "total": 1,
+          "rate": 1.0
+        },
+        "missing mandatory information - LPG status": {
+          "correct": 1,
+          "total": 1,
+          "rate": 1.0
+        },
+        "multiple alternative eligibility conditions": {
+          "correct": 1,
+          "total": 1,
+          "rate": 1.0
+        },
+        "multiple alternative eligibility conditions - SECC": {
+          "correct": 1,
+          "total": 1,
+          "rate": 1.0
+        },
+        "multiple alternatives all fail": {
+          "correct": 1,
+          "total": 1,
+          "rate": 1.0
+        },
+        "positive maternity eligibility": {
+          "correct": 1,
+          "total": 1,
+          "rate": 1.0
+        },
+        "profile validation / missing mandatory information": {
+          "correct": 1,
+          "total": 1,
+          "rate": 1.0
+        },
+        "residential electricity consumer": {
+          "correct": 1,
+          "total": 1,
+          "rate": 1.0
+        }
+      }
+    },
+    "rule_extraction_correctness": {
+      "total_rules": 94,
+      "metadata_complete": 94,
+      "metadata_rate": 1.0,
+      "verbatim_quotation": 94,
+      "verbatim_rate": 1.0
+    },
+    "missing_information_detection": {
+      "cases": 4,
+      "detected": 4,
+      "rate": 1.0
+    },
+    "evidence_reference_completeness": {
+      "references": 94,
+      "complete": 94,
+      "rate": 1.0
+    }
+  },
+  "api_reliability": {
+    "requests": 30,
+    "successful": 30,
+    "success_rate": 1.0,
+    "failures": [],
+    "latency_ms": {
+      "mean": 10.01,
+      "p50": 6.02,
+      "p95": 14.23,
+      "max": 95.94
+    },
+    "scope": "Local FastAPI TestClient; pipeline mocked; no live LLM or network calls."
+  },
+  "pytest": {
+    "passed": 165,
+    "failed": 0,
+    "skipped": 25,
+    "seconds": 7.82,
+    "source": "evaluation\\results\\pytest_verbose.txt"
+  }
+}

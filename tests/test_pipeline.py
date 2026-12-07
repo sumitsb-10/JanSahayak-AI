@@ -227,4 +227,6 @@ class TestSampleSchemes:
 
     def test_scheme_count(self):
         from data.sample_schemes import SAMPLE_SCHEMES
-        assert len(SAMPLE_SCHEMES) >= 14, "Expected at least 14 schemes"
+        assert len(SAMPLE_SCHEMES) >= 19, "Expected at least 19 schemes"
+        ids = [scheme["id"] for scheme in SAMPLE_SCHEMES]
+        assert len(ids) == len(set(ids)), "Scheme IDs must be unique"

@@ -1,0 +1,320 @@
+[
+  {
+    "id": "profile_incomplete_pmkisan",
+    "scenario": "profile validation / missing mandatory information",
+    "description": "I am a small farmer and I need some financial help.",
+    "profile": {"occupation": "Farmer"},
+    "expected": {"pm_kisan": "NEEDS_MORE_INFORMATION"},
+    "expected_missing_fields": ["owns_agricultural_land", "has_aadhaar"]
+  },
+  {
+    "id": "missing_mandatory_land",
+    "scenario": "missing mandatory information",
+    "description": "I am a 42-year-old farmer. I have Aadhaar. I am not a government employee.",
+    "profile": {
+      "age": 42,
+      "occupation": "Farmer",
+      "has_aadhaar": true,
+      "is_govt_employee": false,
+      "is_income_taxpayer": false
+    },
+    "expected": {"pm_kisan": "NEEDS_MORE_INFORMATION"},
+    "expected_missing_fields": ["owns_agricultural_land"]
+  },
+  {
+    "id": "income_below_nsp",
+    "scenario": "income below threshold",
+    "description": "I am a student from Bihar pursuing B.Sc. My family income is Rs. 4 lakh per year.",
+    "profile": {
+      "occupation": "Student",
+      "annual_income_inr": 400000,
+      "education_level": "Undergraduate"
+    },
+    "expected": {"nsp_scholarship": "POTENTIALLY_ELIGIBLE"},
+    "expected_missing_fields": []
+  },
+  {
+    "id": "income_equal_nsp",
+    "scenario": "income boundary equality",
+    "description": "I am a student pursuing a diploma. My family earns exactly Rs. 8 lakh per year.",
+    "profile": {
+      "occupation": "Student",
+      "annual_income_inr": 800000,
+      "education_level": "Diploma"
+    },
+    "expected": {"nsp_scholarship": "POTENTIALLY_ELIGIBLE"},
+    "expected_missing_fields": []
+  },
+  {
+    "id": "income_above_nsp",
+    "scenario": "income above threshold",
+    "description": "I am a student pursuing a degree. My family income is Rs. 12 lakh per year.",
+    "profile": {
+      "occupation": "Student",
+      "annual_income_inr": 1200000,
+      "education_level": "Undergraduate"
+    },
+    "expected": {"nsp_scholarship": "NOT_ELIGIBLE"},
+    "expected_missing_fields": []
+  },
+  {
+    "id": "age_lower_mudra",
+    "scenario": "age boundary - inclusive lower bound",
+    "description": "I am exactly 18 years old and run a small street vending business.",
+    "profile": {"age": 18, "occupation": "Street Vendor"},
+    "expected": {"mudra_loan": "POTENTIALLY_ELIGIBLE"},
+    "expected_missing_fields": []
+  },
+  {
+    "id": "age_below_mudra",
+    "scenario": "age boundary - below minimum",
+    "description": "I am 17 years old and run a small shop.",
+    "profile": {"age": 17, "occupation": "Shop Owner"},
+    "expected": {"mudra_loan": "NOT_ELIGIBLE"},
+    "expected_missing_fields": []
+  },
+  {
+    "id": "age_upper_atp",
+    "scenario": "age boundary - inclusive upper bound",
+    "description": "I am 40 years old and want to join the Atal Pension Yojana. I have a savings bank account.",
+    "profile": {
+      "age": 40,
+      "has_bank_account": true,
+      "is_income_taxpayer": false,
+      "is_epfo_esic_member": false
+    },
+    "expected": {"nps_atal_pension": "POTENTIALLY_ELIGIBLE"},
+    "expected_missing_fields": []
+  },
+  {
+    "id": "age_over_atp",
+    "scenario": "age boundary - above maximum",
+    "description": "I am 41 years old and want to join the Atal Pension Yojana.",
+    "profile": {
+      "age": 41,
+      "has_bank_account": true,
+      "is_income_taxpayer": false,
+      "is_epfo_esic_member": false
+    },
+    "expected": {"nps_atal_pension": "NOT_ELIGIBLE"},
+    "expected_missing_fields": []
+  },
+  {
+    "id": "alternative_standup_woman",
+    "scenario": "multiple alternative eligibility conditions",
+    "description": "I am a 28-year-old woman tailoring entrepreneur starting a new business.",
+    "profile": {
+      "age": 28,
+      "gender": "Woman",
+      "category": "General",
+      "occupation": "Tailor entrepreneur"
+    },
+    "expected": {"standup_india": "REQUIRES_HUMAN_REVIEW"},
+    "expected_missing_fields": []
+  },
+  {
+    "id": "alternative_all_fail_ujjwala",
+    "scenario": "multiple alternatives all fail",
+    "description": "I am a 25-year-old woman from a general category household with no LPG connection.",
+    "profile": {
+      "age": 25,
+      "gender": "Woman",
+      "category": "General",
+      "is_bpl": false,
+      "has_lpg_connection": false
+    },
+    "expected": {"ujjwala_yojana": "NOT_ELIGIBLE"},
+    "expected_missing_fields": []
+  },
+  {
+    "id": "exclusion_pmkisan_govt",
+    "scenario": "exclusion condition",
+    "description": "I am a 40-year-old farmer with cultivable land, Aadhaar, but I am a serving government employee.",
+    "profile": {
+      "age": 40,
+      "occupation": "Farmer",
+      "owns_agricultural_land": true,
+      "has_aadhaar": true,
+      "is_govt_employee": true,
+      "is_income_taxpayer": false
+    },
+    "expected": {"pm_kisan": "NOT_ELIGIBLE"},
+    "expected_missing_fields": []
+  },
+  {
+    "id": "exclusion_eshram_taxpayer",
+    "scenario": "exclusion condition - income taxpayer",
+    "description": "I am a 30-year-old construction worker registered as an unorganised worker. I pay income tax.",
+    "profile": {
+      "age": 30,
+      "occupation": "Construction worker",
+      "is_income_taxpayer": true,
+      "is_epfo_esic_member": false
+    },
+    "expected": {"e_shram": "NOT_ELIGIBLE"},
+    "expected_missing_fields": []
+  },
+  {
+    "id": "conflict_pmkisan_taxpayer",
+    "scenario": "conflicting scheme rules - exclusion wins",
+    "description": "I am a 40-year-old farmer with cultivable land, Aadhaar and a bank account, but I paid income tax last year.",
+    "profile": {
+      "age": 40,
+      "occupation": "Farmer",
+      "owns_agricultural_land": true,
+      "has_aadhaar": true,
+      "is_govt_employee": false,
+      "is_income_taxpayer": true
+    },
+    "expected": {"pm_kisan": "NOT_ELIGIBLE"},
+    "expected_missing_fields": []
+  },
+  {
+    "id": "conflict_pmay_urban_kutcha",
+    "scenario": "conflicting location and housing rules",
+    "description": "I am a 35-year-old mason living in an urban area in a kutcha house.",
+    "profile": {
+      "age": 35,
+      "occupation": "Mason",
+      "area_type": "Urban",
+      "has_pucca_house": false
+    },
+    "expected": {"pmay_gramin": "NOT_ELIGIBLE"},
+    "expected_missing_fields": []
+  },
+  {
+    "id": "senior_pmvvy_boundary",
+    "scenario": "age boundary - senior citizen inclusive",
+    "description": "I am 60 years old and want a pension.",
+    "profile": {"age": 60},
+    "expected": {"pmvvy": "POTENTIALLY_ELIGIBLE"},
+    "expected_missing_fields": []
+  },
+  {
+    "id": "senior_pmvvy_below",
+    "scenario": "age boundary - senior citizen below",
+    "description": "I am 59 years old and want a pension.",
+    "profile": {"age": 59},
+    "expected": {"pmvvy": "NOT_ELIGIBLE"},
+    "expected_missing_fields": []
+  },
+  {
+    "id": "missing_doc_pmkisan",
+    "scenario": "missing mandatory document",
+    "description": "I am a 50-year-old farmer with cultivable land. I do not have an Aadhaar card yet.",
+    "profile": {
+      "age": 50,
+      "occupation": "Farmer",
+      "owns_agricultural_land": true,
+      "has_aadhaar": false,
+      "is_govt_employee": false,
+      "is_income_taxpayer": false
+    },
+    "expected": {"pm_kisan": "NEEDS_MORE_INFORMATION"},
+    "expected_missing_fields": ["has_aadhaar"]
+  },
+  {
+    "id": "gender_ujjwala_man",
+    "scenario": "gender restriction",
+    "description": "I am a 30-year-old man from an SC household with no LPG connection.",
+    "profile": {
+      "age": 30,
+      "gender": "Man",
+      "category": "SC",
+      "is_bpl": false,
+      "has_lpg_connection": false
+    },
+    "expected": {"ujjwala_yojana": "NOT_ELIGIBLE"},
+    "expected_missing_fields": []
+  },
+  {
+    "id": "missing_lpg_ujjwala",
+    "scenario": "missing mandatory information - LPG status",
+    "description": "I am a 30-year-old woman from an SC household.",
+    "profile": {"age": 30, "gender": "Woman", "category": "SC"},
+    "expected": {"ujjwala_yojana": "NEEDS_MORE_INFORMATION"},
+    "expected_missing_fields": ["has_lpg_connection"]
+  },
+  {
+    "id": "pregnant_pmmvy",
+    "scenario": "positive maternity eligibility",
+    "description": "I am a 26-year-old pregnant woman and not a government employee.",
+    "profile": {
+      "age": 26,
+      "gender": "Woman",
+      "is_pregnant_or_lactating": true,
+      "is_govt_employee": false
+    },
+    "expected": {"pm_matru_vandana": "POTENTIALLY_ELIGIBLE"},
+    "expected_missing_fields": []
+  },
+  {
+    "id": "alternative_ayushman_sc",
+    "scenario": "multiple alternative eligibility conditions - SECC",
+    "description": "I am a 30-year-old man from an SC household. I work as a software engineer.",
+    "profile": {
+      "age": 30,
+      "gender": "Man",
+      "category": "SC",
+      "occupation": "Software Engineer"
+    },
+    "expected": {"ayushman_bharat": "REQUIRES_HUMAN_REVIEW"},
+    "expected_missing_fields": []
+  },
+  {
+    "id": "housing_pmay_rural_kutcha",
+    "scenario": "human verification required on matched rule",
+    "description": "I am a 35-year-old woman living in a rural village in a kutcha house.",
+    "profile": {"age": 35, "area_type": "Rural", "has_pucca_house": false},
+    "expected": {"pmay_gramin": "REQUIRES_HUMAN_REVIEW"},
+    "expected_missing_fields": []
+  },
+  {
+    "id": "girl_child_bbbp",
+    "scenario": "alternative pathway - girl child welfare",
+    "description": "I have a young girl child below 10 years of age.",
+    "profile": {"has_girl_child_under_10": true},
+    "expected": {"bbbp_pc_pndt": "REQUIRES_HUMAN_REVIEW"},
+    "expected_missing_fields": []
+  },
+  {
+    "id": "rural_road_pmgsy",
+    "scenario": "location-restricted community scheme",
+    "description": "I live in a rural village without an all-weather road.",
+    "profile": {"area_type": "Rural"},
+    "expected": {"pmgsy": "REQUIRES_HUMAN_REVIEW"},
+    "expected_missing_fields": []
+  },
+  {
+    "id": "rooftop_solar_surya_ghar",
+    "scenario": "residential electricity consumer",
+    "description": "I own a house with a residential electricity connection and want rooftop solar.",
+    "profile": {"has_residential_electricity_connection": true},
+    "expected": {"pm_surya_ghar": "REQUIRES_HUMAN_REVIEW"},
+    "expected_missing_fields": []
+  },
+  {
+    "id": "description_only_senior",
+    "scenario": "free-text extraction - senior citizen",
+    "description": "I am a 62-year-old man and I would like a pension.",
+    "profile": {},
+    "expected": {"pmvvy": "POTENTIALLY_ELIGIBLE"},
+    "expected_missing_fields": []
+  },
+  {
+    "id": "description_only_ujjwala",
+    "scenario": "free-text extraction - LPG alternative",
+    "description": "I am a 30-year-old woman from an SC household. We have no LPG connection.",
+    "profile": {},
+    "expected": {"ujjwala_yojana": "POTENTIALLY_ELIGIBLE"},
+    "expected_missing_fields": []
+  },
+  {
+    "id": "description_only_nsp",
+    "scenario": "free-text extraction - scholarship",
+    "description": "I am a student. I passed Class 12 and am pursuing B.Sc. My family income is 4 lakh per year.",
+    "profile": {},
+    "expected": {"nsp_scholarship": "POTENTIALLY_ELIGIBLE"},
+    "expected_missing_fields": []
+  }
+]

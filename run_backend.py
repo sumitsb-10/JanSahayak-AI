@@ -6,14 +6,12 @@ import os
 import sys
 import subprocess
 
-# Force UTF-8 and set sensible model default if user's .env still has old model
+# Force UTF-8 so Unicode prompts and logs work on Windows. Model selection is
+# owned by .env / config.py; the launcher does not rewrite it.
 env = {
     **os.environ,
     "PYTHONUTF8": "1",
 }
-# Only override GEMINI_MODEL if user hasn't changed it away from the broken default
-if env.get("GEMINI_MODEL") in ("gemini-1.5-flash", "gemini-3.5-flash", ""):
-    env["GEMINI_MODEL"] = "gemini-3.5-flash-lite"
 
 if __name__ == "__main__":
     # Re-launch self with PYTHONUTF8=1 if not already set

@@ -1,0 +1,37 @@
+{
+  "generated_at": "2026-12-07T17:23:12Z",
+  "config": {
+    "llm_provider": "groq",
+    "llm_fallback_provider": "gemini",
+    "embedding_provider": "gemini",
+    "gemini_model": "gemini-3.5-flash",
+    "groq_model": "openai/gpt-oss-20b"
+  },
+  "checks": [
+    {
+      "kind": "chat",
+      "provider": "groq",
+      "model": "openai/gpt-oss-20b",
+      "ok": true,
+      "latency_ms": 1963.3,
+      "response": "OK"
+    },
+    {
+      "kind": "chat",
+      "provider": "gemini",
+      "model": "gemini-3.5-flash",
+      "ok": true,
+      "latency_ms": 89976.9,
+      "response": "OK"
+    },
+    {
+      "kind": "embeddings",
+      "provider": "gemini",
+      "ok": true,
+      "latency_ms": 1159.3,
+      "dimensions": 3072
+    }
+  ],
+  "passed": 3,
+  "failed": 0
+}

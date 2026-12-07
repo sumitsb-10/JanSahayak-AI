@@ -10,6 +10,15 @@ venv/
 
 data/chroma_db/
 data/scheme_docs/
+data/*.db
+
+frontend-react/node_modules/
+frontend-react/dist/
+node_modules/
+dist/
+build/
+
+*.log
 
 .vscode/
 .idea/
