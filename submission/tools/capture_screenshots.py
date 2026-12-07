@@ -37,7 +37,6 @@ def main() -> int:
         # 1. Landing page
         page.goto(f"{BASE}/", wait_until="networkidle")
         shot(page, "01-landing.png")
-        shot(page, "01-landing-full.png", full=True)
 
         # 2. Dashboard (live /schemes + /cases calls)
         page.goto(f"{BASE}/dashboard", wait_until="networkidle")
